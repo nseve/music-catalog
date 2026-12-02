@@ -22,6 +22,9 @@ import (
 	genre_repository "github.com/nseve/music-catalog/internal/features/genre/repository"
 	genre_service "github.com/nseve/music-catalog/internal/features/genre/service"
 	genre_transport "github.com/nseve/music-catalog/internal/features/genre/transport"
+	track_repository "github.com/nseve/music-catalog/internal/features/track/repository"
+	track_service "github.com/nseve/music-catalog/internal/features/track/service"
+	track_transport "github.com/nseve/music-catalog/internal/features/track/transport"
 )
 
 func main() {
@@ -71,6 +74,11 @@ func main() {
 	albumService := album_service.New(albumRepository, txManager, coverStorage)
 	albumHandler := album_transport.New(albumService)
 
+	log.Info("initializing feature", slog.String("feature", "track"))
+	trackRepository := track_repository.New(pool)
+	trackService := track_service.New(trackRepository, txManager)
+	trackHandler := track_transport.New(trackService)
+
 	srv := server.New(
 		server.NewConfigMust(),
 		log,
@@ -84,6 +92,7 @@ func main() {
 	v1.RegisterRoutes(genreHandler.Routes()...)
 	v1.RegisterRoutes(artistHandler.Routes()...)
 	v1.RegisterRoutes(albumHandler.Routes()...)
+	v1.RegisterRoutes(trackHandler.Routes()...)
 
 	srv.RegisterAPIRouters(v1)
 
