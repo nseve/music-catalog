@@ -31,7 +31,7 @@ func (r *Repository) List(ctx context.Context, filter domain.TrackFilter, page d
 		SELECT id, album_id, genre_id, title, duration, track_number, is_explicit
 		FROM mc.track
 		%s
-		ORDER BY id ASC
+		ORDER BY album_id ASC, track_number ASC
 		LIMIT $1
 		OFFSET $2;
 	`
