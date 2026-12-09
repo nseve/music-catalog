@@ -63,6 +63,12 @@ func (h *ResponseHandler) ErrorResponse(err error, msg string) {
 	case errors.Is(err, errs.ErrUnprocessableEntity):
 		statusCode = http.StatusUnprocessableEntity
 		logFunc = h.log.Debug
+	case errors.Is(err, errs.ErrUnauthorized):
+		statusCode = http.StatusUnauthorized
+		logFunc = h.log.Debug
+	case errors.Is(err, errs.ErrForbidden):
+		statusCode = http.StatusForbidden
+		logFunc = h.log.Debug
 	default:
 		statusCode = http.StatusInternalServerError
 		logFunc = h.log.Error
