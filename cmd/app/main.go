@@ -21,6 +21,8 @@ import (
 	artist_repository "github.com/nseve/music-catalog/internal/features/artist/repository"
 	artist_service "github.com/nseve/music-catalog/internal/features/artist/service"
 	artist_transport "github.com/nseve/music-catalog/internal/features/artist/transport"
+	"github.com/nseve/music-catalog/internal/features/auth/service"
+	"github.com/nseve/music-catalog/internal/features/auth/transport"
 	genre_repository "github.com/nseve/music-catalog/internal/features/genre/repository"
 	genre_service "github.com/nseve/music-catalog/internal/features/genre/service"
 	genre_transport "github.com/nseve/music-catalog/internal/features/genre/transport"
@@ -95,6 +97,14 @@ func main() {
 	userService := user_service.New(userRepository, txManager)
 	userHandler := user_transport.New(userService)
 
+	log.Info("initializing feature", slog.String("feature", "auth"))
+	authService, err := service.New(userService, tokenManager)
+	if err != nil {
+		log.Error("failed to init auth service", slog.Any("error", err))
+		os.Exit(1)
+	}
+	authHandler := transport.New(authService)
+
 	authn := middleware.Authenticate(tokenManager)
 	admin := middleware.RequireRole(domain.RoleAdmin)
 
@@ -113,6 +123,7 @@ func main() {
 	v1.RegisterRoutes(albumHandler.Routes()...)
 	v1.RegisterRoutes(trackHandler.Routes()...)
 	v1.RegisterRoutes(userHandler.Routes(authn, admin)...)
+	v1.RegisterRoutes(authHandler.Routes()...)
 
 	srv.RegisterAPIRouters(v1)
 
