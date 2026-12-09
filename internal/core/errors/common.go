@@ -7,4 +7,6 @@ var (
 	ErrInvalidArgument     = errors.New("invalid argument")
 	ErrConflict            = errors.New("conflict")
 	ErrUnprocessableEntity = errors.New("unprocessable entity")
+	ErrUnauthorized        = errors.New("unauthorized")
+	ErrForbidden           = errors.New("forbidden")
 )

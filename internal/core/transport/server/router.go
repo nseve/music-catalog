@@ -3,6 +3,8 @@ package server
 import (
 	"fmt"
 	"net/http"
+
+	"github.com/nseve/music-catalog/internal/core/transport/middleware"
 )
 
 type ApiVersion string
@@ -26,6 +28,7 @@ func NewAPIVersionRouter(apiVersion ApiVersion) *APIVersionRouter {
 func (r *APIVersionRouter) RegisterRoutes(routes ...Route) {
 	for _, route := range routes {
 		pattern := fmt.Sprintf("%s %s", route.Method, route.Path)
-		r.Handle(pattern, route.Handler)
+		handler := middleware.ChainMiddleware(route.Handler, route.Middlewares...)
+		r.Handle(pattern, handler)
 	}
 }

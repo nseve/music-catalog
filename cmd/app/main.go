@@ -8,7 +8,9 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/nseve/music-catalog/internal/core/auth"
 	"github.com/nseve/music-catalog/internal/core/db"
+	"github.com/nseve/music-catalog/internal/core/domain"
 	"github.com/nseve/music-catalog/internal/core/logger"
 	"github.com/nseve/music-catalog/internal/core/storage"
 	"github.com/nseve/music-catalog/internal/core/transport/middleware"
@@ -19,12 +21,17 @@ import (
 	artist_repository "github.com/nseve/music-catalog/internal/features/artist/repository"
 	artist_service "github.com/nseve/music-catalog/internal/features/artist/service"
 	artist_transport "github.com/nseve/music-catalog/internal/features/artist/transport"
+	"github.com/nseve/music-catalog/internal/features/auth/service"
+	"github.com/nseve/music-catalog/internal/features/auth/transport"
 	genre_repository "github.com/nseve/music-catalog/internal/features/genre/repository"
 	genre_service "github.com/nseve/music-catalog/internal/features/genre/service"
 	genre_transport "github.com/nseve/music-catalog/internal/features/genre/transport"
 	track_repository "github.com/nseve/music-catalog/internal/features/track/repository"
 	track_service "github.com/nseve/music-catalog/internal/features/track/service"
 	track_transport "github.com/nseve/music-catalog/internal/features/track/transport"
+	user_repository "github.com/nseve/music-catalog/internal/features/users/repository"
+	user_service "github.com/nseve/music-catalog/internal/features/users/service"
+	user_transport "github.com/nseve/music-catalog/internal/features/users/transport"
 )
 
 func main() {
@@ -79,6 +86,28 @@ func main() {
 	trackService := track_service.New(trackRepository, txManager)
 	trackHandler := track_transport.New(trackService)
 
+	tokenManager, err := auth.NewTokenManager(auth.NewConfigMust())
+	if err != nil {
+		log.Error("failed to init token manager", slog.Any("error", err))
+		os.Exit(1)
+	}
+
+	log.Info("initializing feature", slog.String("feature", "user"))
+	userRepository := user_repository.New(pool)
+	userService := user_service.New(userRepository, txManager)
+	userHandler := user_transport.New(userService)
+
+	log.Info("initializing feature", slog.String("feature", "auth"))
+	authService, err := service.New(userService, tokenManager)
+	if err != nil {
+		log.Error("failed to init auth service", slog.Any("error", err))
+		os.Exit(1)
+	}
+	authHandler := transport.New(authService)
+
+	authn := middleware.Authenticate(tokenManager)
+	admin := middleware.RequireRole(domain.RoleAdmin)
+
 	srv := server.New(
 		server.NewConfigMust(),
 		log,
@@ -93,6 +122,8 @@ func main() {
 	v1.RegisterRoutes(artistHandler.Routes()...)
 	v1.RegisterRoutes(albumHandler.Routes()...)
 	v1.RegisterRoutes(trackHandler.Routes()...)
+	v1.RegisterRoutes(userHandler.Routes(authn, admin)...)
+	v1.RegisterRoutes(authHandler.Routes()...)
 
 	srv.RegisterAPIRouters(v1)
 
