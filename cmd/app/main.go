@@ -21,8 +21,8 @@ import (
 	artist_repository "github.com/nseve/music-catalog/internal/features/artist/repository"
 	artist_service "github.com/nseve/music-catalog/internal/features/artist/service"
 	artist_transport "github.com/nseve/music-catalog/internal/features/artist/transport"
-	"github.com/nseve/music-catalog/internal/features/auth/service"
-	"github.com/nseve/music-catalog/internal/features/auth/transport"
+	auth_service "github.com/nseve/music-catalog/internal/features/auth/service"
+	auth_transport "github.com/nseve/music-catalog/internal/features/auth/transport"
 	genre_repository "github.com/nseve/music-catalog/internal/features/genre/repository"
 	genre_service "github.com/nseve/music-catalog/internal/features/genre/service"
 	genre_transport "github.com/nseve/music-catalog/internal/features/genre/transport"
@@ -98,14 +98,15 @@ func main() {
 	userHandler := user_transport.New(userService)
 
 	log.Info("initializing feature", slog.String("feature", "auth"))
-	authService, err := service.New(userService, tokenManager)
+	authService, err := auth_service.New(userService, tokenManager)
 	if err != nil {
 		log.Error("failed to init auth service", slog.Any("error", err))
 		os.Exit(1)
 	}
-	authHandler := transport.New(authService)
+	authHandler := auth_transport.New(authService)
 
 	authn := middleware.Authenticate(tokenManager)
+	staff := middleware.RequireRole(domain.RoleModerator, domain.RoleAdmin)
 	admin := middleware.RequireRole(domain.RoleAdmin)
 
 	srv := server.New(
@@ -118,12 +119,12 @@ func main() {
 	)
 
 	v1 := server.NewAPIVersionRouter(server.ApiVersion1)
-	v1.RegisterRoutes(genreHandler.Routes()...)
-	v1.RegisterRoutes(artistHandler.Routes()...)
-	v1.RegisterRoutes(albumHandler.Routes()...)
-	v1.RegisterRoutes(trackHandler.Routes()...)
-	v1.RegisterRoutes(userHandler.Routes(authn, admin)...)
 	v1.RegisterRoutes(authHandler.Routes()...)
+	v1.RegisterRoutes(userHandler.Routes(authn, admin)...)
+	v1.RegisterRoutes(genreHandler.Routes(authn, staff)...)
+	v1.RegisterRoutes(artistHandler.Routes(authn, staff)...)
+	v1.RegisterRoutes(albumHandler.Routes(authn, staff)...)
+	v1.RegisterRoutes(trackHandler.Routes(authn, staff)...)
 
 	srv.RegisterAPIRouters(v1)
 

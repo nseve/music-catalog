@@ -6,6 +6,7 @@ import (
 
 	"github.com/nseve/music-catalog/internal/core/domain"
 	"github.com/nseve/music-catalog/internal/core/logger"
+	"github.com/nseve/music-catalog/internal/core/transport/middleware"
 	"github.com/nseve/music-catalog/internal/core/transport/request"
 	"github.com/nseve/music-catalog/internal/core/transport/response"
 	"github.com/nseve/music-catalog/internal/core/transport/server"
@@ -171,7 +172,7 @@ func (h *Handler) Delete(w http.ResponseWriter, r *http.Request) {
 	responseHandler.NoContentResponse()
 }
 
-func (h *Handler) Routes() []server.Route {
+func (h *Handler) Routes(write ...middleware.Middleware) []server.Route {
 	return []server.Route{
 		{
 			Method:  http.MethodGet,
@@ -184,19 +185,22 @@ func (h *Handler) Routes() []server.Route {
 			Handler: h.GetByID,
 		},
 		{
-			Method:  http.MethodPost,
-			Path:    "/genres",
-			Handler: h.Create,
+			Method:      http.MethodPost,
+			Path:        "/genres",
+			Handler:     h.Create,
+			Middlewares: write,
 		},
 		{
-			Method:  http.MethodPatch,
-			Path:    "/genres/{id}",
-			Handler: h.Update,
+			Method:      http.MethodPatch,
+			Path:        "/genres/{id}",
+			Handler:     h.Update,
+			Middlewares: write,
 		},
 		{
-			Method:  http.MethodDelete,
-			Path:    "/genres/{id}",
-			Handler: h.Delete,
+			Method:      http.MethodDelete,
+			Path:        "/genres/{id}",
+			Handler:     h.Delete,
+			Middlewares: write,
 		},
 	}
 }
