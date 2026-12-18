@@ -23,6 +23,9 @@ import (
 	artist_transport "github.com/nseve/music-catalog/internal/features/artist/transport"
 	auth_service "github.com/nseve/music-catalog/internal/features/auth/service"
 	auth_transport "github.com/nseve/music-catalog/internal/features/auth/transport"
+	collection_repository "github.com/nseve/music-catalog/internal/features/collection/repository"
+	collection_service "github.com/nseve/music-catalog/internal/features/collection/service"
+	collection_transport "github.com/nseve/music-catalog/internal/features/collection/transport"
 	genre_repository "github.com/nseve/music-catalog/internal/features/genre/repository"
 	genre_service "github.com/nseve/music-catalog/internal/features/genre/service"
 	genre_transport "github.com/nseve/music-catalog/internal/features/genre/transport"
@@ -66,6 +69,12 @@ func main() {
 	}
 	defer coverStorage.Close()
 
+	tokenManager, err := auth.NewTokenManager(auth.NewConfigMust())
+	if err != nil {
+		log.Error("failed to init token manager", slog.Any("error", err))
+		os.Exit(1)
+	}
+
 	log.Info("initializing feature", slog.String("feature", "genre"))
 	genreRepository := genre_repository.New(pool)
 	genreService := genre_service.New(genreRepository, txManager)
@@ -86,12 +95,6 @@ func main() {
 	trackService := track_service.New(trackRepository, txManager)
 	trackHandler := track_transport.New(trackService)
 
-	tokenManager, err := auth.NewTokenManager(auth.NewConfigMust())
-	if err != nil {
-		log.Error("failed to init token manager", slog.Any("error", err))
-		os.Exit(1)
-	}
-
 	log.Info("initializing feature", slog.String("feature", "user"))
 	userRepository := user_repository.New(pool)
 	userService := user_service.New(userRepository, txManager)
@@ -105,7 +108,13 @@ func main() {
 	}
 	authHandler := auth_transport.New(authService)
 
-	authn := middleware.Authenticate(tokenManager)
+	log.Info("initializing feature", slog.String("feature", "collection"))
+	collectionRepository := collection_repository.New(pool)
+	collectionService := collection_service.New(collectionRepository, txManager)
+	collectionHandler := collection_transport.New(collectionService)
+
+	requiredAuth := middleware.RequiredAuth(tokenManager)
+	optionalAuth := middleware.OptionalAuth(tokenManager)
 	staff := middleware.RequireRole(domain.RoleModerator, domain.RoleAdmin)
 	admin := middleware.RequireRole(domain.RoleAdmin)
 
@@ -120,11 +129,12 @@ func main() {
 
 	v1 := server.NewAPIVersionRouter(server.ApiVersion1)
 	v1.RegisterRoutes(authHandler.Routes()...)
-	v1.RegisterRoutes(userHandler.Routes(authn, admin)...)
-	v1.RegisterRoutes(genreHandler.Routes(authn, staff)...)
-	v1.RegisterRoutes(artistHandler.Routes(authn, staff)...)
-	v1.RegisterRoutes(albumHandler.Routes(authn, staff)...)
-	v1.RegisterRoutes(trackHandler.Routes(authn, staff)...)
+	v1.RegisterRoutes(userHandler.Routes(requiredAuth, admin)...)
+	v1.RegisterRoutes(genreHandler.Routes(requiredAuth, staff)...)
+	v1.RegisterRoutes(artistHandler.Routes(requiredAuth, staff)...)
+	v1.RegisterRoutes(albumHandler.Routes(requiredAuth, staff)...)
+	v1.RegisterRoutes(trackHandler.Routes(requiredAuth, staff)...)
+	v1.RegisterRoutes(collectionHandler.Routes(requiredAuth, optionalAuth)...)
 
 	srv.RegisterAPIRouters(v1)
 
