@@ -16,14 +16,28 @@ import (
 
 const bearerPrefix = "Bearer "
 
-func Authenticate(tokenManager *auth.TokenManager) Middleware {
+func RequiredAuth(tokenManager *auth.TokenManager) Middleware {
+	return authenticate(tokenManager, true)
+}
+
+func OptionalAuth(tokenManager *auth.TokenManager) Middleware {
+	return authenticate(tokenManager, false)
+}
+
+func authenticate(tokenManager *auth.TokenManager, isRequired bool) Middleware {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
 			log := logger.FromContext(ctx)
 			responseHandler := response.NewResponseHandler(log, w)
 
-			raw, ok := strings.CutPrefix(r.Header.Get("Authorization"), bearerPrefix)
+			header := r.Header.Get("Authorization")
+			if header == "" && !isRequired {
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			raw, ok := strings.CutPrefix(header, bearerPrefix)
 			if !ok || raw == "" {
 				w.Header().Set("WWW-Authenticate", "Bearer")
 				responseHandler.ErrorResponse(
