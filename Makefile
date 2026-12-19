@@ -47,3 +47,9 @@ migrate-force:
 
 app-run:
 	@go run ./cmd/app/main.go
+
+app-up:
+	@docker compose up -d --build mc-app
+
+app-down:
+	@docker compose down mc-app

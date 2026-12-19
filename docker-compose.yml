@@ -17,5 +17,23 @@ services:
     volumes:
       - ./migrations:/migrations
 
+  mc-app:
+    build:
+      context: .
+      dockerfile: cmd/app/Dockerfile
+    container_name: mc-app
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_HOST=mc-postgres
+      - POSTGRES_PORT=5432
+      - HTTP_ADDR=:8080
+    volumes:
+      - ./out/logs:/app/out/logs
+      - ./out/covers:/app/out/covers
+    ports:
+      - 8080:8080
+    restart: always
+
 volumes:
   pgdata:
