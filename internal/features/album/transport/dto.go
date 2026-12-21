@@ -9,10 +9,10 @@ import (
 )
 
 type CreateAlbumRequest struct {
-	ArtistID    int        `json:"artist_id"`
-	Title       string     `json:"title"`
-	Type        string     `json:"type"`
-	ReleaseDate types.Date `json:"release_date"`
+	ArtistID    int        `json:"artist_id"    example:"1"`
+	Title       string     `json:"title"        example:"The Marshall Mathers LP"`
+	Type        string     `json:"type"         example:"album"`
+	ReleaseDate types.Date `json:"release_date" swaggertype:"string" format:"date" example:"2000-05-23"`
 }
 
 func (r *CreateAlbumRequest) ToDomain() domain.Album {
@@ -25,10 +25,10 @@ func (r *CreateAlbumRequest) ToDomain() domain.Album {
 }
 
 type PatchAlbumRequest struct {
-	ArtistID    types.Nullable[int]        `json:"artist_id"`
-	Title       types.Nullable[string]     `json:"title"`
-	Type        types.Nullable[string]     `json:"type"`
-	ReleaseDate types.Nullable[types.Date] `json:"release_date"`
+	ArtistID    types.Nullable[int]        `json:"artist_id"    swaggertype:"int"    example:"1"`
+	Title       types.Nullable[string]     `json:"title"        swaggertype:"string" example:"Lose Yourself"`
+	Type        types.Nullable[string]     `json:"type"         swaggertype:"string" example:"single"`
+	ReleaseDate types.Nullable[types.Date] `json:"release_date" swaggertype:"string" format:"date" example:"2002-10-28"`
 }
 
 func (p *PatchAlbumRequest) ToDomain() domain.AlbumPatch {
@@ -55,12 +55,12 @@ func (p *PatchAlbumRequest) ToDomain() domain.AlbumPatch {
 }
 
 type AlbumResponse struct {
-	ID          int        `json:"id"`
-	ArtistID    int        `json:"artist_id"`
-	Title       string     `json:"title"`
-	Type        string     `json:"type"`
-	ReleaseDate types.Date `json:"release_date"`
-	CoverURL    *string    `json:"cover_url"`
+	ID          int        `json:"id"           example:"1"`
+	ArtistID    int        `json:"artist_id"    example:"1"`
+	Title       string     `json:"title"        example:"The Marshall Mathers LP"`
+	Type        string     `json:"type"         example:"album"`
+	ReleaseDate types.Date `json:"release_date" swaggertype:"string" format:"date" example:"2000-05-23"`
+	CoverURL    *string    `json:"cover_url"    example:"null"`
 }
 
 func ResponseFromDomain(album domain.Album) AlbumResponse {

@@ -6,8 +6,8 @@ import (
 )
 
 type CreateArtistRequest struct {
-	Name    string  `json:"name"`
-	Country *string `json:"country"`
+	Name    string  `json:"name"    example:"Eminem"`
+	Country *string `json:"country" example:"US"`
 }
 
 func (r *CreateArtistRequest) ToDomain() domain.Artist {
@@ -15,8 +15,8 @@ func (r *CreateArtistRequest) ToDomain() domain.Artist {
 }
 
 type PatchArtistRequest struct {
-	Name    types.Nullable[string] `json:"name"`
-	Country types.Nullable[string] `json:"country"`
+	Name    types.Nullable[string] `json:"name"    swaggertype:"string" example:"The Beatles"`
+	Country types.Nullable[string] `json:"country" swaggertype:"string" example:"UK"`
 }
 
 func (p *PatchArtistRequest) ToDomain() domain.ArtistPatch {
@@ -27,7 +27,7 @@ func (p *PatchArtistRequest) ToDomain() domain.ArtistPatch {
 }
 
 type ArtistResponse struct {
-	ID      int     `json:"id"`
-	Name    string  `json:"name"`
-	Country *string `json:"country"`
+	ID      int     `json:"id"      example:"1"`
+	Name    string  `json:"name"    example:"Eminem"`
+	Country *string `json:"country" example:"US"`
 }

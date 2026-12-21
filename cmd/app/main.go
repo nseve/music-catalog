@@ -35,8 +35,17 @@ import (
 	user_repository "github.com/nseve/music-catalog/internal/features/users/repository"
 	user_service "github.com/nseve/music-catalog/internal/features/users/service"
 	user_transport "github.com/nseve/music-catalog/internal/features/users/transport"
+
+	_ "github.com/nseve/music-catalog/docs"
 )
 
+// @title           Music Catalog API
+// @version         1.0
+// @BasePath        /api/v1
+// @securityDefinitions.apikey BearerAuth
+// @in              header
+// @name            Authorization
+// @description     Формат: "Bearer <token>"
 func main() {
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer cancel()
@@ -137,6 +146,7 @@ func main() {
 	v1.RegisterRoutes(collectionHandler.Routes(requiredAuth, optionalAuth)...)
 
 	srv.RegisterAPIRouters(v1)
+	srv.RegisterSwagger()
 
 	if err := srv.Run(ctx); err != nil {
 		log.Error("server run error", slog.Any("error", err))

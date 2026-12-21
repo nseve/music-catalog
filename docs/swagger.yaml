@@ -1,0 +1,1941 @@
+basePath: /api/v1
+definitions:
+  response.ErrorResponse:
+    properties:
+      error:
+        example: full error text
+        type: string
+      message:
+        example: short message
+        type: string
+    type: object
+  transport.AlbumResponse:
+    properties:
+      artist_id:
+        example: 1
+        type: integer
+      cover_url:
+        example: "null"
+        type: string
+      id:
+        example: 1
+        type: integer
+      release_date:
+        example: "2000-05-23"
+        format: date
+        type: string
+      title:
+        example: The Marshall Mathers LP
+        type: string
+      type:
+        example: album
+        type: string
+    type: object
+  transport.ArtistResponse:
+    properties:
+      country:
+        example: US
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Eminem
+        type: string
+    type: object
+  transport.ChangePasswordRequest:
+    properties:
+      new_password:
+        example: newPassword
+        type: string
+      old_password:
+        example: oldPassword
+        type: string
+    type: object
+  transport.ChangeRoleRequest:
+    properties:
+      role:
+        example: moderator
+        type: string
+    type: object
+  transport.CollectionResponse:
+    properties:
+      id:
+        example: 1
+        type: integer
+      is_public:
+        example: true
+        type: boolean
+      title:
+        example: My Collection
+        type: string
+      user_id:
+        example: 2
+        type: integer
+    type: object
+  transport.CollectionTrackResponse:
+    properties:
+      added_at:
+        example: "2026-12-18T13:46:58.282681Z"
+        type: string
+      album_id:
+        example: 2
+        type: integer
+      duration:
+        example: 122
+        type: integer
+      genre_id:
+        example: 3
+        type: integer
+      id:
+        example: 1
+        type: integer
+      is_explicit:
+        example: false
+        type: boolean
+      title:
+        example: Song 2
+        type: string
+      track_number:
+        example: 1
+        type: integer
+    type: object
+  transport.CreateAlbumRequest:
+    properties:
+      artist_id:
+        example: 1
+        type: integer
+      release_date:
+        example: "2000-05-23"
+        format: date
+        type: string
+      title:
+        example: The Marshall Mathers LP
+        type: string
+      type:
+        example: album
+        type: string
+    type: object
+  transport.CreateArtistRequest:
+    properties:
+      country:
+        example: US
+        type: string
+      name:
+        example: Eminem
+        type: string
+    type: object
+  transport.CreateCollectionRequest:
+    properties:
+      is_public:
+        example: true
+        type: boolean
+      title:
+        example: My Collection
+        type: string
+    type: object
+  transport.CreateGenreRequest:
+    properties:
+      name:
+        example: rap
+        type: string
+    type: object
+  transport.CreateTrackRequest:
+    properties:
+      album_id:
+        example: 2
+        type: integer
+      duration:
+        example: 260
+        type: integer
+      genre_id:
+        example: 1
+        type: integer
+      is_explicit:
+        example: true
+        type: boolean
+      title:
+        example: It Was A Good Day
+        type: string
+      track_number:
+        example: 7
+        type: integer
+    type: object
+  transport.GenreResponse:
+    properties:
+      id:
+        example: 1
+        type: integer
+      name:
+        example: rap
+        type: string
+    type: object
+  transport.LoginRequest:
+    properties:
+      email:
+        example: user@mail.com
+        type: string
+      password:
+        example: password
+        type: string
+    type: object
+  transport.LoginResponse:
+    properties:
+      access_token:
+        example: your.jwt.token
+        type: string
+      token_type:
+        example: Bearer
+        type: string
+    type: object
+  transport.PatchAlbumRequest:
+    type: object
+  transport.PatchArtistRequest:
+    properties:
+      country:
+        example: UK
+        type: string
+      name:
+        example: The Beatles
+        type: string
+    type: object
+  transport.PatchCollectionRequest:
+    properties:
+      is_public:
+        example: false
+        type: boolean
+      title:
+        example: Updated Collection
+        type: string
+    type: object
+  transport.PatchGenreRequest:
+    properties:
+      name:
+        example: rock
+        type: string
+    type: object
+  transport.PatchTrackRequest:
+    type: object
+  transport.PatchUserRequest:
+    properties:
+      email:
+        example: user@email.com
+        type: string
+      username:
+        example: user
+        type: string
+    type: object
+  transport.RegisterRequest:
+    properties:
+      email:
+        example: user@mail.com
+        type: string
+      password:
+        example: password
+        type: string
+      username:
+        example: user
+        type: string
+    type: object
+  transport.RegisterResponse:
+    properties:
+      email:
+        example: user@mail.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      role:
+        example: customer
+        type: string
+      username:
+        example: user
+        type: string
+    type: object
+  transport.TrackResponse:
+    properties:
+      album_id:
+        example: 2
+        type: integer
+      duration:
+        example: 260
+        type: integer
+      genre_id:
+        example: 1
+        type: integer
+      id:
+        example: 1
+        type: integer
+      is_explicit:
+        example: true
+        type: boolean
+      title:
+        example: It Was A Good Day
+        type: string
+      track_number:
+        example: 7
+        type: integer
+    type: object
+  transport.UserResponse:
+    properties:
+      email:
+        example: user@email.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      role:
+        example: customer
+        type: string
+      username:
+        example: user
+        type: string
+    type: object
+info:
+  contact: {}
+  title: Music Catalog API
+  version: "1.0"
+paths:
+  /albums:
+    get:
+      parameters:
+      - description: Только альбомы этого исполнителя
+        in: query
+        name: artist_id
+        type: integer
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.AlbumResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Список альбомов
+      tags:
+      - albums
+    post:
+      consumes:
+      - application/json
+      description: 'Доступно ролям moderator и admin. Название от 1 до 255 символов.
+        Тип: album, single, ep или compilation. Дата релиза в формате YYYY-MM-DD.'
+      parameters:
+      - description: Данные альбома
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.CreateAlbumRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/transport.AlbumResponse'
+        "400":
+          description: Некорректное тело запроса, название, тип или дата
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "422":
+          description: Исполнитель не существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать альбом
+      tags:
+      - albums
+  /albums/{id}:
+    delete:
+      description: Доступно ролям moderator и admin.
+      parameters:
+      - description: ID альбома
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Альбом удалён
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Альбом не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить альбом
+      tags:
+      - albums
+    get:
+      parameters:
+      - description: ID альбома
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.AlbumResponse'
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Альбом не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Получить альбом
+      tags:
+      - albums
+    patch:
+      consumes:
+      - application/json
+      description: Доступно ролям moderator и admin. Частичное обновление.
+      parameters:
+      - description: ID альбома
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Изменяемые поля
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.PatchAlbumRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.AlbumResponse'
+        "400":
+          description: Некорректный ID, тело запроса, название, тип или дата
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Альбом не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "422":
+          description: Исполнитель не существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить альбом
+      tags:
+      - albums
+  /albums/{id}/cover:
+    delete:
+      description: Доступно ролям moderator и admin.
+      parameters:
+      - description: ID альбома
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Обложка удалена
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Альбом не найден или у него нет обложки
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить обложку альбома
+      tags:
+      - albums
+    get:
+      parameters:
+      - description: ID альбома
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - image/jpeg
+      - image/png
+      - image/webp
+      responses:
+        "200":
+          description: Изображение обложки
+          schema:
+            type: file
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Альбом не найден или у него нет обложки
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Получить обложку альбома
+      tags:
+      - albums
+    put:
+      consumes:
+      - multipart/form-data
+      description: 'Доступно ролям moderator и admin. Файл передаётся в поле cover.
+        Форматы: JPEG, PNG, WebP. Максимальный размер 5 МБ. Существующая обложка заменяется.'
+      parameters:
+      - description: ID альбома
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Файл обложки
+        in: formData
+        name: cover
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.AlbumResponse'
+        "400":
+          description: Некорректный ID, отсутствует файл, неподдерживаемый формат
+            или слишком большой размер
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Альбом не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Загрузить обложку альбома
+      tags:
+      - albums
+  /artists:
+    get:
+      parameters:
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.ArtistResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Список исполнителей
+      tags:
+      - artists
+    post:
+      consumes:
+      - application/json
+      description: Доступно ролям moderator и admin. Имя от 1 до 255 символов, страна
+        (необязательно) двухбуквенный код.
+      parameters:
+      - description: Данные исполнителя
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.CreateArtistRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/transport.ArtistResponse'
+        "400":
+          description: Некорректное тело запроса, имя или код страны
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать исполнителя
+      tags:
+      - artists
+  /artists/{id}:
+    delete:
+      description: Доступно ролям moderator и admin. Нельзя удалить исполнителя, у
+        которого есть альбомы.
+      parameters:
+      - description: ID исполнителя
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Исполнитель удалён
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Исполнитель не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: У исполнителя есть альбомы
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить исполнителя
+      tags:
+      - artists
+    get:
+      parameters:
+      - description: ID исполнителя
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.ArtistResponse'
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Исполнитель не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Получить исполнителя
+      tags:
+      - artists
+    patch:
+      consumes:
+      - application/json
+      description: Доступно ролям moderator и admin.
+      parameters:
+      - description: ID исполнителя
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Изменяемые поля
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.PatchArtistRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.ArtistResponse'
+        "400":
+          description: Некорректный ID, тело запроса, имя или код страны
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Исполнитель не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить исполнителя
+      tags:
+      - artists
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: 'Возвращает JWT access-токен. Передавайте его в заголовке Authorization:
+        Bearer <token>.'
+      parameters:
+      - description: Учётные данные
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.LoginResponse'
+        "400":
+          description: Некорректное тело запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Неверный email или пароль
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Вход
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Создаёт нового пользователя с ролью customer.
+      parameters:
+      - description: Данные для регистрации
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/transport.RegisterResponse'
+        "400":
+          description: Некорректное тело запроса, имя пользователя или email
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Пользователь с таким именем или email уже существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Регистрация
+      tags:
+      - auth
+  /collections:
+    get:
+      description: Возвращает публичные коллекции. Авторизованный пользователь дополнительно
+        видит свои приватные коллекции.
+      parameters:
+      - description: Только коллекции этого пользователя
+        in: query
+        name: user_id
+        type: integer
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.CollectionResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список коллекций
+      tags:
+      - collections
+    post:
+      consumes:
+      - application/json
+      description: Создаёт коллекцию от имени текущего пользователя. Название от 1
+        до 255 символов.
+      parameters:
+      - description: Данные коллекции
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.CreateCollectionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/transport.CollectionResponse'
+        "400":
+          description: Некорректное тело запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать коллекцию
+      tags:
+      - collections
+  /collections/{id}:
+    delete:
+      description: Удаляет коллекцию вместе со связями с треками. Доступно только
+        владельцу.
+      parameters:
+      - description: ID коллекции
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Коллекция удалена
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Коллекция доступна для просмотра, но не для удаления
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Коллекция не найдена
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить коллекцию
+      tags:
+      - collections
+    get:
+      description: Публичная коллекция доступна всем. Приватная доступна только владельцу,
+        для остальных отвечает 404.
+      parameters:
+      - description: ID коллекции
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.CollectionResponse'
+        "404":
+          description: Коллекция не найдена или недоступна
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить коллекцию
+      tags:
+      - collections
+    patch:
+      consumes:
+      - application/json
+      description: 'Частичное обновление: передаются только изменяемые поля. Доступно
+        только владельцу.'
+      parameters:
+      - description: ID коллекции
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Изменяемые поля
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.PatchCollectionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.CollectionResponse'
+        "400":
+          description: Некорректный ID, тело запроса или название
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Коллекция доступна для просмотра, но не для изменения
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Коллекция не найдена или недоступна
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить коллекцию
+      tags:
+      - collections
+  /collections/{id}/tracks:
+    get:
+      description: Возвращает треки коллекции в порядке добавления вместе с датой
+        добавления (added_at).
+      parameters:
+      - description: ID коллекции
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.CollectionTrackResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Коллекция не найдена или недоступна
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Треки коллекции
+      tags:
+      - collections
+  /collections/{id}/tracks/{track_id}:
+    delete:
+      description: Удаляет связь трека с коллекцией, сам трек остаётся в каталоге.
+        Доступно только владельцу.
+      parameters:
+      - description: ID коллекции
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID трека
+        in: path
+        name: track_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Трек убран из коллекции
+        "400":
+          description: Некорректные ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Коллекция доступна для просмотра, но не для изменения
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Коллекция или трек не найдены
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Убрать трек из коллекции
+      tags:
+      - collections
+    put:
+      description: 'Идемпотентная операция: повторное добавление того же трека не
+        меняет состояние и тоже возвращает 204. Доступно только владельцу.'
+      parameters:
+      - description: ID коллекции
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID трека
+        in: path
+        name: track_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Трек добавлен
+        "400":
+          description: Некорректные ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Коллекция доступна для просмотра, но не для изменения
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Коллекция или трек не найдены
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Добавить трек в коллекцию
+      tags:
+      - collections
+  /genres:
+    get:
+      parameters:
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.GenreResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Список жанров
+      tags:
+      - genres
+    post:
+      consumes:
+      - application/json
+      description: Доступно ролям moderator и admin. Название от 1 до 255 символов,
+        уникальное.
+      parameters:
+      - description: Данные жанра
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.CreateGenreRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/transport.GenreResponse'
+        "400":
+          description: Некорректное тело запроса или название
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Жанр с таким названием уже существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать жанр
+      tags:
+      - genres
+  /genres/{id}:
+    delete:
+      description: Доступно ролям moderator и admin.
+      parameters:
+      - description: ID жанра
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Жанр удалён
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Жанр не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить жанр
+      tags:
+      - genres
+    get:
+      parameters:
+      - description: ID жанра
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.GenreResponse'
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Жанр не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Получить жанр
+      tags:
+      - genres
+    patch:
+      consumes:
+      - application/json
+      description: Доступно ролям moderator и admin.
+      parameters:
+      - description: ID жанра
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Изменяемые поля
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.PatchGenreRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.GenreResponse'
+        "400":
+          description: Некорректный ID, тело запроса или название
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Жанр не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Жанр с таким названием уже существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить жанр
+      tags:
+      - genres
+  /tracks:
+    get:
+      parameters:
+      - description: Только треки этого альбома
+        in: query
+        name: album_id
+        type: integer
+      - description: Только треки этого жанра
+        in: query
+        name: genre_id
+        type: integer
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.TrackResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Список треков
+      tags:
+      - tracks
+    post:
+      consumes:
+      - application/json
+      description: Доступно ролям moderator и admin. Название от 1 до 255 символов,
+        длительность и номер трека положительные. Жанр необязателен.
+      parameters:
+      - description: Данные трека
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.CreateTrackRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/transport.TrackResponse'
+        "400":
+          description: Некорректное тело запроса или значения полей
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Такой трек уже существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "422":
+          description: Альбом или жанр не существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать трек
+      tags:
+      - tracks
+  /tracks/{id}:
+    delete:
+      description: Доступно ролям moderator и admin.
+      parameters:
+      - description: ID трека
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Трек удалён
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Трек не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить трек
+      tags:
+      - tracks
+    get:
+      parameters:
+      - description: ID трека
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.TrackResponse'
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Трек не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Получить трек
+      tags:
+      - tracks
+    patch:
+      consumes:
+      - application/json
+      description: 'Доступно ролям moderator и admin. Частичное обновление. Чтобы
+        убрать жанр, передайте genre_id: null.'
+      parameters:
+      - description: ID трека
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Изменяемые поля
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.PatchTrackRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.TrackResponse'
+        "400":
+          description: Некорректный ID, тело запроса или значения полей
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Трек не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Такой трек уже существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "422":
+          description: Альбом или жанр не существует
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить трек
+      tags:
+      - tracks
+  /users:
+    get:
+      description: Доступно только роли admin.
+      parameters:
+      - default: 50
+        description: Количество элементов
+        in: query
+        maximum: 200
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/transport.UserResponse'
+            type: array
+        "400":
+          description: Некорректные параметры запроса
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список пользователей
+      tags:
+      - users
+  /users/{id}:
+    delete:
+      description: Доступно только роли admin. Удалить самого себя через этот эндпоинт
+        нельзя, используйте DELETE /users/me.
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Пользователь удалён
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "422":
+          description: Нельзя удалить самого себя
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить пользователя
+      tags:
+      - users
+    get:
+      description: Доступно только роли admin.
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.UserResponse'
+        "400":
+          description: Некорректный ID
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить пользователя
+      tags:
+      - users
+  /users/{id}/role:
+    patch:
+      consumes:
+      - application/json
+      description: 'Доступно только роли admin. Допустимые роли: customer, moderator,
+        admin. Свою роль изменить нельзя.'
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новая роль
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.ChangeRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.UserResponse'
+        "400":
+          description: Некорректный ID, тело запроса или роль
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "403":
+          description: Недостаточно прав
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "422":
+          description: Нельзя изменить собственную роль
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить роль пользователя
+      tags:
+      - users
+  /users/me:
+    delete:
+      responses:
+        "204":
+          description: Аккаунт удалён
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить свой профиль
+      tags:
+      - users
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.UserResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Текущий пользователь
+      tags:
+      - users
+    patch:
+      consumes:
+      - application/json
+      description: 'Частичное обновление: передаются только изменяемые поля (username,
+        email).'
+      parameters:
+      - description: Изменяемые поля
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.PatchUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/transport.UserResponse'
+        "400":
+          description: Некорректное тело запроса, имя пользователя или email
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Имя пользователя или email уже заняты
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить свой профиль
+      tags:
+      - users
+  /users/me/password:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Старый и новый пароли
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/transport.ChangePasswordRequest'
+      responses:
+        "204":
+          description: Пароль изменён
+        "400":
+          description: Некорректное тело запроса, неверный старый пароль или новый
+            пароль не подходит
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Требуется авторизация
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Пользователь не найден
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Сменить свой пароль
+      tags:
+      - users
+securityDefinitions:
+  BearerAuth:
+    description: 'Формат: "Bearer <token>"'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

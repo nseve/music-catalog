@@ -6,7 +6,7 @@ import (
 )
 
 type CreateGenreRequest struct {
-	Name string `json:"name"`
+	Name string `json:"name" example:"rap"`
 }
 
 func (r *CreateGenreRequest) ToDomain() domain.Genre {
@@ -14,7 +14,7 @@ func (r *CreateGenreRequest) ToDomain() domain.Genre {
 }
 
 type PatchGenreRequest struct {
-	Name types.Nullable[string] `json:"name"`
+	Name types.Nullable[string] `json:"name" swaggertype:"string" example:"rock"`
 }
 
 func (p *PatchGenreRequest) ToDomain() domain.GenrePatch {
@@ -22,6 +22,6 @@ func (p *PatchGenreRequest) ToDomain() domain.GenrePatch {
 }
 
 type GenreResponse struct {
-	ID   int    `json:"id"`
-	Name string `json:"name"`
+	ID   int    `json:"id"   example:"1"`
+	Name string `json:"name" example:"rap"`
 }
