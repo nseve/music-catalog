@@ -8,10 +8,10 @@ import (
 )
 
 type CollectionResponse struct {
-	ID       int    `json:"id"`
-	UserID   int    `json:"user_id"`
-	Title    string `json:"title"`
-	IsPublic bool   `json:"is_public"`
+	ID       int    `json:"id"        example:"1"`
+	UserID   int    `json:"user_id"   example:"2"`
+	Title    string `json:"title"     example:"My Collection"`
+	IsPublic bool   `json:"is_public" example:"true"`
 }
 
 func CollectionResponseFromDomain(collection domain.Collection) CollectionResponse {
@@ -24,8 +24,8 @@ func CollectionResponseFromDomain(collection domain.Collection) CollectionRespon
 }
 
 type CreateCollectionRequest struct {
-	Title    string `json:"title"`
-	IsPublic bool   `json:"is_public"`
+	Title    string `json:"title"     example:"My Collection"`
+	IsPublic bool   `json:"is_public" example:"true"`
 }
 
 func (r *CreateCollectionRequest) ToDomain(userID int) domain.Collection {
@@ -37,8 +37,8 @@ func (r *CreateCollectionRequest) ToDomain(userID int) domain.Collection {
 }
 
 type PatchCollectionRequest struct {
-	Title    types.Nullable[string] `json:"title"`
-	IsPublic types.Nullable[bool]   `json:"is_public"`
+	Title    types.Nullable[string] `json:"title"     swaggertype:"string"  example:"Updated Collection"`
+	IsPublic types.Nullable[bool]   `json:"is_public" swaggertype:"boolean" example:"false"`
 }
 
 func (p *PatchCollectionRequest) ToDomain() domain.CollectionPatch {
@@ -48,19 +48,19 @@ func (p *PatchCollectionRequest) ToDomain() domain.CollectionPatch {
 	)
 }
 
-type TrackResponse struct {
-	ID          int       `json:"id"`
-	AlbumID     int       `json:"album_id"`
-	GenreID     *int      `json:"genre_id"`
-	Title       string    `json:"title"`
-	Duration    int       `json:"duration"`
-	TrackNumber int       `json:"track_number"`
-	IsExplicit  bool      `json:"is_explicit"`
-	AddedAt     time.Time `json:"added_at"`
+type CollectionTrackResponse struct {
+	ID          int       `json:"id"           example:"1"`
+	AlbumID     int       `json:"album_id"     example:"2"`
+	GenreID     *int      `json:"genre_id"     example:"3"`
+	Title       string    `json:"title"        example:"Song 2"`
+	Duration    int       `json:"duration"     example:"122"`
+	TrackNumber int       `json:"track_number" example:"1"`
+	IsExplicit  bool      `json:"is_explicit"  example:"false"`
+	AddedAt     time.Time `json:"added_at"     example:"2026-12-18T13:46:58.282681Z"`
 }
 
-func CollectionTrackResponseFromDomain(ct domain.CollectionTrack) TrackResponse {
-	return TrackResponse{
+func CollectionTrackResponseFromDomain(ct domain.CollectionTrack) CollectionTrackResponse {
+	return CollectionTrackResponse{
 		ID:          ct.Track.ID,
 		AlbumID:     ct.Track.AlbumID,
 		GenreID:     ct.Track.GenreID,

@@ -6,12 +6,12 @@ import (
 )
 
 type CreateTrackRequest struct {
-	AlbumID     int    `json:"album_id"`
-	GenreID     *int   `json:"genre_id"`
-	Title       string `json:"title"`
-	Duration    int    `json:"duration"`
-	TrackNumber int    `json:"track_number"`
-	IsExplicit  bool   `json:"is_explicit"`
+	AlbumID     int    `json:"album_id"     example:"2"`
+	GenreID     *int   `json:"genre_id"     example:"1"`
+	Title       string `json:"title"        example:"It Was A Good Day"`
+	Duration    int    `json:"duration"     example:"260"`
+	TrackNumber int    `json:"track_number" example:"7"`
+	IsExplicit  bool   `json:"is_explicit"  example:"true"`
 }
 
 func (r *CreateTrackRequest) ToDomain() domain.Track {
@@ -26,12 +26,12 @@ func (r *CreateTrackRequest) ToDomain() domain.Track {
 }
 
 type PatchTrackRequest struct {
-	AlbumID     *int                `json:"album_id"`
-	GenreID     types.Nullable[int] `json:"genre_id"`
-	Title       *string             `json:"title"`
-	Duration    *int                `json:"duration"`
-	TrackNumber *int                `json:"track_number"`
-	IsExplicit  *bool               `json:"is_explicit"`
+	AlbumID     *int                `json:"album_id"     example:"3"`
+	GenreID     types.Nullable[int] `json:"genre_id"     example:"1"`
+	Title       *string             `json:"title"        example:"Still D.R.E."`
+	Duration    *int                `json:"duration"     example:"270"`
+	TrackNumber *int                `json:"track_number" example:"4"`
+	IsExplicit  *bool               `json:"is_explicit"  example:"true"`
 }
 
 func (p *PatchTrackRequest) ToDomain() domain.TrackPatch {
@@ -46,13 +46,13 @@ func (p *PatchTrackRequest) ToDomain() domain.TrackPatch {
 }
 
 type TrackResponse struct {
-	ID          int    `json:"id"`
-	AlbumID     int    `json:"album_id"`
-	GenreID     *int   `json:"genre_id"`
-	Title       string `json:"title"`
-	Duration    int    `json:"duration"`
-	TrackNumber int    `json:"track_number"`
-	IsExplicit  bool   `json:"is_explicit"`
+	ID          int    `json:"id"           example:"1"`
+	AlbumID     int    `json:"album_id"     example:"2"`
+	GenreID     *int   `json:"genre_id"     example:"1"`
+	Title       string `json:"title"        example:"It Was A Good Day"`
+	Duration    int    `json:"duration"     example:"260"`
+	TrackNumber int    `json:"track_number" example:"7"`
+	IsExplicit  bool   `json:"is_explicit"  example:"true"`
 }
 
 func ResponseFromDomain(track domain.Track) TrackResponse {

@@ -53,3 +53,6 @@ app-up:
 
 app-down:
 	@docker compose down mc-app
+
+swagger:
+	@go tool swag init -g cmd/app/main.go --parseInternal -o docs

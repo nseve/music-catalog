@@ -8,6 +8,7 @@ import (
 	"net/http"
 
 	"github.com/nseve/music-catalog/internal/core/transport/middleware"
+	httpSwagger "github.com/swaggo/http-swagger"
 )
 
 type Server struct {
@@ -26,18 +27,22 @@ func New(config Config, log *slog.Logger, mws ...middleware.Middleware) *Server 
 	}
 }
 
-func (h *Server) RegisterAPIRouters(routers ...*APIVersionRouter) {
+func (s *Server) RegisterAPIRouters(routers ...*APIVersionRouter) {
 	for _, router := range routers {
 		prefix := "/api/" + string(router.apiVersion)
-		h.mux.Handle(prefix+"/", http.StripPrefix(prefix, router))
+		s.mux.Handle(prefix+"/", http.StripPrefix(prefix, router))
 	}
 }
 
-func (h *Server) Run(ctx context.Context) error {
-	mux := middleware.ChainMiddleware(h.mux, h.middlewares...)
+func (s *Server) RegisterSwagger() {
+	s.mux.Handle("GET /swagger/", httpSwagger.WrapHandler)
+}
+
+func (s *Server) Run(ctx context.Context) error {
+	mux := middleware.ChainMiddleware(s.mux, s.middlewares...)
 
 	server := &http.Server{
-		Addr:    h.config.Addr,
+		Addr:    s.config.Addr,
 		Handler: mux,
 	}
 
@@ -45,7 +50,7 @@ func (h *Server) Run(ctx context.Context) error {
 
 	go func() {
 		defer close(ch)
-		h.log.Info("start HTTP server", slog.String("addr", h.config.Addr))
+		s.log.Info("start HTTP server", slog.String("addr", s.config.Addr))
 		ch <- server.ListenAndServe()
 	}()
 
@@ -55,11 +60,11 @@ func (h *Server) Run(ctx context.Context) error {
 			return fmt.Errorf("listen and serve HTTP: %w", err)
 		}
 	case <-ctx.Done():
-		h.log.Info("shutting down HTTP server...")
+		s.log.Info("shutting down HTTP server...")
 
 		shutdownCtx, cancel := context.WithTimeout(
 			context.Background(),
-			h.config.ShutdownTimeout,
+			s.config.ShutdownTimeout,
 		)
 		defer cancel()
 
@@ -68,7 +73,7 @@ func (h *Server) Run(ctx context.Context) error {
 			return fmt.Errorf("shutdown HTTP server: %w", err)
 		}
 
-		h.log.Info("HTTP server stopped")
+		s.log.Info("HTTP server stopped")
 	}
 
 	return nil
