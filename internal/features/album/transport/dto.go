@@ -25,7 +25,7 @@ func (r *CreateAlbumRequest) ToDomain() domain.Album {
 }
 
 type PatchAlbumRequest struct {
-	ArtistID    types.Nullable[int]        `json:"artist_id"    swaggertype:"int"    example:"1"`
+	ArtistID    types.Nullable[int]        `json:"artist_id"    swaggertype:"integer"    example:"1"`
 	Title       types.Nullable[string]     `json:"title"        swaggertype:"string" example:"Lose Yourself"`
 	Type        types.Nullable[string]     `json:"type"         swaggertype:"string" example:"single"`
 	ReleaseDate types.Nullable[types.Date] `json:"release_date" swaggertype:"string" format:"date" example:"2002-10-28"`
