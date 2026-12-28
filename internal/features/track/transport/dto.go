@@ -27,7 +27,7 @@ func (r *CreateTrackRequest) ToDomain() domain.Track {
 
 type PatchTrackRequest struct {
 	AlbumID     *int                `json:"album_id"     example:"3"`
-	GenreID     types.Nullable[int] `json:"genre_id"     example:"1"`
+	GenreID     types.Nullable[int] `json:"genre_id"     swaggertype:"integer" example:"1"`
 	Title       *string             `json:"title"        example:"Still D.R.E."`
 	Duration    *int                `json:"duration"     example:"270"`
 	TrackNumber *int                `json:"track_number" example:"4"`

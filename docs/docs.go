@@ -2769,7 +2769,26 @@ const docTemplate = `{
             }
         },
         "transport.PatchAlbumRequest": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+                "artist_id": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "release_date": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "2002-10-28"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Lose Yourself"
+                },
+                "type": {
+                    "type": "string",
+                    "example": "single"
+                }
+            }
         },
         "transport.PatchArtistRequest": {
             "type": "object",
@@ -2807,7 +2826,33 @@ const docTemplate = `{
             }
         },
         "transport.PatchTrackRequest": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+                "album_id": {
+                    "type": "integer",
+                    "example": 3
+                },
+                "duration": {
+                    "type": "integer",
+                    "example": 270
+                },
+                "genre_id": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "is_explicit": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Still D.R.E."
+                },
+                "track_number": {
+                    "type": "integer",
+                    "example": 4
+                }
+            }
         },
         "transport.PatchUserRequest": {
             "type": "object",
