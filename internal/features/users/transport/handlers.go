@@ -107,6 +107,7 @@ func (h *Handler) ChangeMyPassword(w http.ResponseWriter, r *http.Request) {
 	var req ChangePasswordRequest
 	if err := request.DecodeJSON(r, &req); err != nil {
 		responseHandler.ErrorResponse(err, "failed to decode request body")
+		return
 	}
 
 	if err := h.userService.ChangePassword(ctx, claims.UserID, req.OldPassword, req.NewPassword); err != nil {
