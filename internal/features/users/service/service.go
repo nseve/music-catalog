@@ -108,6 +108,10 @@ func (s *Service) Update(ctx context.Context, id int, patch domain.UserPatch) (d
 }
 
 func (s *Service) ChangePassword(ctx context.Context, id int, oldPassword string, newPassword string) error {
+	if err := auth.ValidatePassword(newPassword); err != nil {
+		return fmt.Errorf("validate new password: %w", err)
+	}
+
 	return s.txManager.WithinTransaction(ctx, func(ctx context.Context) error {
 		user, err := s.userRepository.GetByIDForUpdate(ctx, id)
 		if err != nil {
